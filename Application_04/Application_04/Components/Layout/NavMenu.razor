@@ -1,0 +1,37 @@
+﻿<div class="navbar navbar-dark bg-dark d-md-none px-3 py-2 border-bottom border-secondary border-opacity-25">
+    <div class="container-fluid p-0">
+        <span class="navbar-brand fs-6 fw-bold text-uppercase text-muted">Navigation Menu</span>
+        <button class="navbar-toggler shadow-none border-secondary" type="button" @onclick="ToggleNavMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div class="@NavMenuCssClass d-md-block flex-column flex-grow-1">
+    <div class="nav flex-column gap-2 p-3 nav-pills w-100">
+
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3 px-3 py-2.5 rounded-3"
+                 href="" Match="NavLinkMatch.All" ActiveClass="active bg-primary shadow-sm">
+            <i class="bi bi-house-door-fill fs-5"></i>
+            <span class="fw-medium">Home Monitor</span>
+        </NavLink>
+
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3 px-3 py-2.5 rounded-3"
+                 href="counter-app" ActiveClass="active bg-primary shadow-sm">
+            <i class="bi bi-plus-circle-fill fs-5"></i>
+            <span class="fw-medium">Counter Manager</span>
+        </NavLink>
+
+    </div>
+</div>
+
+@code {
+    private bool collapseNavMenu = true;
+
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+}

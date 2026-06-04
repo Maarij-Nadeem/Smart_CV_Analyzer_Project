@@ -1,0 +1,97 @@
+﻿@page "/notification-display"
+@using Application_06.Services
+@inject NotificationService NotifService
+@rendermode InteractiveServer
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>Operational System Notification Display</h4>
+        <button class="btn btn-sm btn-outline-secondary" @onclick="LoadSystemNotifications">Sync Feed</button>
+    </div>
+
+    <div class="card bg-light mb-4 p-3 shadow-sm">
+        <div class="row align-items-center">
+            <div class="col-md-7 d-flex align-items-center">
+                <label class="me-2 mb-0 text-nowrap">Override Alerts Count:</label>
+                <input type="number" class="form-control form-control-sm w-25" @bind="customInputCount" />
+                <button class="btn btn-primary btn-sm ms-2" @onclick="ApplyOverride">Apply Input</button>
+                <button class="btn btn-link btn-sm text-danger ms-1" @onclick="ClearOverride">Reset</button>
+            </div>
+            <div class="col-md-5 text-end">
+                <span class="badge bg-info text-dark p-2">Active Render Layout: @activeViewStyle</span>
+            </div>
+        </div>
+    </div>
+
+    @if (renderLogs == null)
+    {
+        <div class="spinner-border text-primary" role="status"></div>
+        <p>Fetching data streams...</p>
+    }
+    else if (renderLogs.Count == 0)
+    {
+        <div class="alert alert-secondary">No operational messages found.</div>
+    }
+    else
+    {
+        @if (activeViewStyle == "Compact")
+        {
+            <div class="list-group">
+                @foreach (var log in renderLogs)
+                {
+                    <div class="list-group-item list-group-item-action py-1 text-muted" style="font-size: 0.9rem;">
+                        ▪️ @log
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                @foreach (var log in renderLogs)
+                {
+                    <div class="col-12 mb-2">
+                        <div class="card border-start border-primary border-4 shadow-sm">
+                            <div class="card-body py-3">
+                                <h6 class="card-subtitle mb-1 text-primary fw-bold">Live Alert Event Log</h6>
+                                <p class="card-text text-dark mb-0 font-monospace">@log</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private List<string>? renderLogs;
+    private int? customInputCount;
+    private string activeViewStyle = "Detailed";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSystemNotifications();
+    }
+
+    private async Task LoadSystemNotifications()
+    {
+        int countToFetch = customInputCount ?? NotifService.GetDefaultCount();
+        renderLogs = await NotifService.GetNotificationsAsync(countToFetch);
+        activeViewStyle = NotifService.GetDefaultStyle();
+    }
+
+    private async Task ApplyOverride()
+    {
+        if (customInputCount.HasValue && customInputCount.Value > 0)
+        {
+            await LoadSystemNotifications();
+        }
+    }
+
+    private async Task ClearOverride()
+    {
+        customInputCount = null;
+        await LoadSystemNotifications();
+    }
+}

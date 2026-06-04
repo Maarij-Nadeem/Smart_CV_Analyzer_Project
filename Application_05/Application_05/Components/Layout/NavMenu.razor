@@ -1,0 +1,49 @@
+﻿@inject Application_05.Services.AuthenticationStateService AuthService
+@implements IDisposable
+
+<div class="navbar navbar-dark bg-dark d-md-none px-3 py-2 border-bottom border-secondary border-opacity-25">
+    <div class="container-fluid p-0">
+        <span class="navbar-brand fs-6 fw-bold text-uppercase text-muted">Navigation Menu</span>
+        <button class="navbar-toggler shadow-none border-secondary" type="button" @onclick="ToggleNavMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div class="@NavMenuCssClass d-md-block flex-column flex-grow-1">
+    <div class="nav flex-column gap-2 p-3 nav-pills w-100">
+        
+   
+
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3 px-3 py-2.5 rounded-3" 
+                 href="login" ActiveClass="active bg-primary shadow-sm">
+            <i class="bi bi-box-arrow-in-right fs-5"></i>
+            <span class="fw-medium">Account Access</span>
+        </NavLink>
+
+        <NavLink class="nav-link text-white d-flex align-items-center gap-3 px-3 py-2.5 rounded-3" 
+                 href="user-profile" ActiveClass="active bg-primary shadow-sm">
+            <i class="bi bi-person-bounding-box fs-5"></i>
+            <span class="fw-medium">User Profile</span>
+        </NavLink>
+
+    </div>
+</div>
+
+@code {
+    private bool collapseNavMenu = true;
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    private void ToggleNavMenu() => collapseNavMenu = !collapseNavMenu;
+
+    protected override void OnInitialized()
+    {
+        // OnChange ki jagah sahi event name register kiya
+        AuthService.OnStateChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        AuthService.OnStateChange -= StateHasChanged;
+    }
+}

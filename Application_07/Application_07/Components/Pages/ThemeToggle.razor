@@ -1,0 +1,60 @@
+﻿@* ThemeToggle.razor *@
+@inject IJSRuntime JSRuntime
+@rendermode InteractiveServer
+
+<button class="btn btn-sm d-flex align-items-center gap-2 @(isDarkMode ? "btn-light" : "btn-dark")"
+        @onclick="ToggleSystemTheme"
+        style="border-radius: 20px; font-weight: 500; padding: 6px 16px;">
+    @if (isDarkMode)
+    {
+        <i class="bi bi-sun-fill text-danger"></i>
+        <span>Switch to Light Mode</span>
+    }
+    else
+    {
+        <i class="bi bi-moon-stars-fill text-warning"></i>
+        <span>Switch to Dark Mode</span>
+    }
+</button>
+
+@code {
+    // Default ko direct true rakhein taake pehli dafa andhera hi ho!
+    private bool isDarkMode = true;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Browser se check karo
+            var savedTheme = await JSRuntime.InvokeAsync<string>("localStorage.getItem", "selectedTheme");
+
+            // Agar pehle se "light-theme" save hai sirf tabhi false hoga, warna hamesha dark rahega
+            if (savedTheme == "light-theme")
+            {
+                isDarkMode = false;
+            }
+            else
+            {
+                isDarkMode = true;
+                // Browser storage me save bhi karwa do backup ke liye
+                await JSRuntime.InvokeVoidAsync("localStorage.setItem", "selectedTheme", "dark-theme");
+            }
+
+            // Direct body par class force karo instantly
+            string classToApply = isDarkMode ? "dark-theme" : "light-theme";
+            await JSRuntime.InvokeVoidAsync("eval", $"document.body.className = '{classToApply}'");
+
+            StateHasChanged();
+        }
+    }
+
+    private async Task ToggleSystemTheme()
+    {
+        isDarkMode = !isDarkMode;
+
+        string newTheme = isDarkMode ? "dark-theme" : "light-theme";
+
+        await JSRuntime.InvokeVoidAsync("localStorage.setItem", "selectedTheme", newTheme);
+        await JSRuntime.InvokeVoidAsync("eval", $"document.body.className = '{newTheme}'");
+    }
+}

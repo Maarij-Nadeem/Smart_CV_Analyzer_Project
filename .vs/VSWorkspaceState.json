@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Application_04",
+    "\\Application_04\\Application_04",
+    "\\Application_04\\Application_04\\Components",
+    "\\Application_04\\Application_04\\Components\\Pages"
+  ],
+  "SelectedNode": "\\Application_04\\Application_04\\Components\\Pages\\CounterApp.razor",
+  "PreviewInSolutionExplorer": false
+}

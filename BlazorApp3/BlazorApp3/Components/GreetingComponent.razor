@@ -1,0 +1,47 @@
+﻿@page "/greeting"
+@rendermode InteractiveServer
+
+<PageTitle>Greeting Component</PageTitle>
+
+<div class="greeting-container">
+    <div class="greeting-card">
+        <div class="card-header-accent"></div>
+
+        <h2 class="card-title">Blazor Binding Demo</h2>
+        <p class="card-subtitle">Experience real-time data binding with a polished interface</p>
+
+        <div class="input-group-custom">
+            <label for="userName" class="input-label">Enter Your Name</label>
+            <input type="text"
+                   id="userName"
+                   class="custom-input"
+                   value="@userName"
+                   @oninput="OnNameChanged"
+                   placeholder=" " autocomplete="off" />
+        </div>
+
+        <div class="display-box">
+            <span class="display-label">Live Output</span>
+            <h3 class="display-text">@greetingMessage</h3>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string userName = string.Empty;
+    private string greetingMessage = "Hello, Guest! Please enter your name.";
+
+    private void OnNameChanged(ChangeEventArgs e)
+    {
+        userName = e.Value?.ToString() ?? string.Empty;
+
+        if (string.IsNullOrWhiteSpace(userName))
+        {
+            greetingMessage = "Hello, Guest! Please enter your name.";
+        }
+        else
+        {
+            greetingMessage = $"Hello, {userName}! Welcome to Blazor.";
+        }
+    }
+}

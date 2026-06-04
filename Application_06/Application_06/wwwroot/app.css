@@ -1,0 +1,194 @@
+
+:root {
+    --bg-dark-purple: #120e24; 
+    --sidebar-purple: #1a153a;
+    --accent-pink: #ff2a74; 
+    --accent-purple: #7928ca; 
+    --text-light: #f5f4f9; 
+    --text-muted: #a19bb0;
+}
+
+/* Base Body Styles */
+body {
+    background-color: var(--bg-dark-purple) !important;
+    color: var(--text-light) !important;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Sidebar Styling */
+.sidebar,
+div[style*="background-color: #1a252f"] {
+    background: linear-gradient(180deg, var(--sidebar-purple) 0%, #0d0a1c 100%) !important;
+    border-right: 2px solid rgba(255, 42, 116, 0.15);
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+}
+
+/* App Branding / Navbar Title */
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 10px rgba(255, 42, 116, 0.4);
+}
+
+    .navbar-brand .bi {
+        color: var(--accent-pink) !important;
+    }
+
+/* Navigation Links Styling */
+.nav-item .nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    margin: 4px 8px;
+    padding: 10px 16px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+    .nav-item .nav-link:hover {
+        background: rgba(255, 42, 116, 0.08) !important;
+        color: var(--accent-pink) !important;
+        transform: translateX(4px);
+    }
+
+    /* Active Nav Link (Premium Pink Glow) */
+    .nav-item .nav-link.active {
+        background: linear-gradient(90deg, var(--accent-pink) 0%, #ff528e 100%) !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 15px rgba(255, 42, 116, 0.4) !important;
+        font-weight: 600;
+    }
+
+/* Global Container & Heading Fixes */
+h2, h3, h4, h5, h6, .text-dark {
+    color: #ffffff !important;
+}
+
+/* Forms & Inputs Custom Design */
+.card {
+    background-color: var(--sidebar-purple) !important;
+    border: 1px solid rgba(121, 40, 202, 0.3) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+.card-header {
+    background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%) !important;
+    border-bottom: none !important;
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
+    font-weight: 600;
+}
+
+/* Input Fields & Select Dropdowns */
+.form-control, .form-select {
+    background-color: #231c4c !important;
+    border: 1px solid rgba(255, 42, 116, 0.3) !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--accent-pink) !important;
+        box-shadow: 0 0 10px rgba(255, 42, 116, 0.3) !important;
+        outline: none;
+    }
+
+/* Custom Buttons Styling */
+.btn-primary {
+    background: linear-gradient(90deg, var(--accent-pink) 0%, #ff528e 100%) !important;
+    border: none !important;
+    font-weight: 500;
+    padding: 8px 20px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(255, 42, 116, 0.3);
+    transition: all 0.2s ease-in-out;
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 42, 116, 0.5);
+    }
+
+.btn-outline-secondary {
+    border-color: rgba(121, 40, 202, 0.6) !important;
+    color: var(--text-light) !important;
+    border-radius: 8px !important;
+}
+
+    .btn-outline-secondary:hover {
+        background-color: var(--accent-purple) !important;
+        border-color: var(--accent-purple) !important;
+    }
+
+/* Notification Logs Custom Cards Layout */
+.card.border-start.border-primary {
+    background: rgba(26, 21, 58, 0.8) !important;
+    border-left: 5px solid var(--accent-pink) !important;
+    border-top: 1px solid rgba(255, 42, 116, 0.1) !important;
+    border-right: 1px solid rgba(255, 42, 116, 0.1) !important;
+    border-bottom: 1px solid rgba(255, 42, 116, 0.1) !important;
+    transition: transform 0.2s ease;
+}
+
+    .card.border-start.border-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 42, 116, 0.15) !important;
+    }
+
+.card-subtitle.text-primary {
+    color: var(--accent-pink) !important;
+}
+
+.text-dark.font-monospace {
+    color: #e2def2 !important;
+}
+
+/* Compact Mode List Items Design */
+.list-group-item {
+    background-color: #1a153a !important;
+    border: 1px solid rgba(121, 40, 202, 0.2) !important;
+    color: #e2def2 !important;
+    margin-bottom: 6px;
+    border-radius: 8px !important;
+}
+
+/* Status Alert Boxes */
+.alert-success {
+    background-color: rgba(121, 40, 202, 0.2) !important;
+    border: 1px solid var(--accent-purple) !important;
+    color: #e2def2 !important;
+    border-radius: 12px;
+}
+
+.alert-info, .card.bg-light {
+    background-color: #151030 !important;
+    border: 1px solid rgba(121, 40, 202, 0.3) !important;
+    color: var(--text-muted) !important;
+}
+
+.badge.bg-info {
+    background-color: rgba(255, 42, 116, 0.15) !important;
+    color: var(--accent-pink) !important;
+    border: 1px solid rgba(255, 42, 116, 0.3);
+}
+
+.badge.bg-danger {
+    background-color: var(--accent-pink) !important;
+}
+/* Fix for invisible text labels on dark background */
+.form-label,
+label.fw-bold,
+label {
+    color: #ffffff !important;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+/* Label headings ko mazeed prominent karne ke liye */
+.mb-3 label {
+    color: #e2def2 !important;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}

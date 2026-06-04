@@ -1,0 +1,31 @@
+﻿@page "/"
+@inject NavigationManager Navigation
+
+<div class="container mt-5 pt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="text-center p-5 rounded-4 shadow-sm bg-white border border-light">
+                <h1 class="display-6 fw-bold text-dark mb-3">
+                    Interactive Counter Dashboard
+                </h1>
+
+                <p class="text-muted mx-auto mb-4" style="max-width: 400px; font-size: 0.95rem;">
+                    A simple and real-time dashboard application to track, increment, and manage numerical logs seamlessly.
+                </p>
+
+                <button class="btn btn-dark btn-lg px-4 py-2 rounded-3 shadow-sm"
+                        @onclick="OpenCounterDashboard">
+                    Open Counter App
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private void OpenCounterDashboard()
+    {
+        Navigation.NavigateTo("/counter-app");
+    }
+}

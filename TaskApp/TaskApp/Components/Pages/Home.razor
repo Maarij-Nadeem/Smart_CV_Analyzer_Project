@@ -1,0 +1,77 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<div class="todo-wrapper">
+    <div class="todo-card">
+
+        <div class="todo-header">
+            <div class="gradient-dot"></div>
+            <h2>Task Workspace</h2>
+            <p>Organize your day in style.</p>
+        </div>
+
+        <div class="todo-input-group">
+            <input type="text"
+                   @bind="newTask"
+                   @bind:event="oninput"
+                   @onkeyup="HandleKeyUp"
+                   placeholder="Add a brilliant new task..."
+                   class="todo-input" />
+
+            <button class="todo-btn-add" @onclick="AddTask">Add</button>
+        </div>
+
+        <div class="todo-list-section">
+            @if (taskList.Count == 0)
+            {
+                <div class="todo-empty-state">
+                    <p>✨ Your workspace is beautifully clear!</p>
+                </div>
+            }
+            else
+            {
+                <ul class="todo-list">
+                    @foreach (var task in taskList)
+                    {
+                        <li class="todo-item">
+                            <span class="todo-accent-bar"></span>
+                            <span class="todo-text">@task</span>
+                        </li>
+                    }
+                </ul>
+
+                <div class="todo-footer">
+                    <button class="todo-btn-clear" @onclick="ClearAll">Clear All Tasks</button>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>
+
+@code {
+    private string newTask = "";
+    private List<string> taskList = new List<string>();
+
+    private void AddTask()
+    {
+        if (!string.IsNullOrWhiteSpace(newTask))
+        {
+            taskList.Add(newTask.Trim());
+            newTask = "";
+        }
+    }
+
+    private void HandleKeyUp(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            AddTask();
+        }
+    }
+
+    private void ClearAll()
+    {
+        taskList.Clear();
+    }
+}

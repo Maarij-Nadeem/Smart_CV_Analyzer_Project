@@ -1,0 +1,27 @@
+﻿@* Pages/Home.razor *@
+@page "/"
+@using Application_06.Services
+@inject NotificationService NotifService
+
+<div class="container mt-5 text-center">
+    <div class="p-5 mb-4 rounded-3 shadow border-0" style="background-color: #1a153a;">
+        <div class="container-fluid py-4">
+            <h1 class="display-5 fw-bold mb-3" style="color: #ffffff; text-shadow: 0 0 12px rgba(255, 42, 116, 0.4);">
+                System Notification Center
+            </h1>
+
+            <p class="col-md-8 fs-5 mx-auto mb-4 font-monospace" style="color: #a19bb0;">
+                Welcome! Track active live operations, monitor background streams, and manage service configurations effortlessly.
+            </p>
+
+            <div class="mt-4">
+                <a class="btn btn-primary btn-lg me-3 px-4 shadow-sm" href="notification-display">
+                    <i class="bi bi-speedometer2 me-2"></i>View Live Dashboard
+                </a>
+                <a class="btn btn-outline-secondary btn-lg px-4" href="notification-settings">
+                    <i class="bi bi-sliders me-2"></i>Change Config Settings
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

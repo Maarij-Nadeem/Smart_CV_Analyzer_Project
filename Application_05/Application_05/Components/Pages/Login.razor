@@ -1,0 +1,62 @@
+﻿@page "/login"
+@rendermode InteractiveServer
+@using Application_05.Services
+@inject AuthenticationStateService AuthState
+@implements IDisposable
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-lg border-0 text-center" style="width: 420px; border-radius: 16px; overflow: hidden; background: #ffffff;">
+
+        <div class="p-4" style="background: #1e293b; color: #f8fafc;">
+            <h4 class="m-0 font-weight-bold" style="letter-spacing: 0.5px;">Security Gateway</h4>
+        </div>
+
+        <div class="card-body p-5">
+            @if (AuthState.IsAuthenticated)
+            {
+                <div class="mb-4 text-success animate__animated animate__fadeIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-shield-check mb-3" viewBox="0 0 16 16" style="color: #10b981;">
+                        <path d="M5.338 1.59a61 61 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.117.773 7.53 1.958 9.351a1 1 0 0 0 1.638 0c.981-1.517 2.115-4.404 2.115-7.794a.48.48 0 0 0-.328-.39 61 61 0 0 0-2.837-.856zm-.012-1.333a63 63 0 0 1 2.9 1.118c.24.08.402.319.396.574-.06 3.693-1.258 6.945-2.39 8.69a1.5 1.5 0 0 1-2.412 0C2.5 8.81 1.302 5.558 1.242 1.865a.5.5 0 0 1 .396-.574 63 63 0 0 1 2.9-1.118z" />
+                        <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z" />
+                    </svg>
+                    <div class="mt-2">
+                        <span class="badge px-3 py-2 bg-success-subtle text-success border border-success-subtle rounded-pill font-weight-bold" style="font-size: 0.85rem;">Active Session</span>
+                    </div>
+                </div>
+
+                <p class="text-muted small mb-4">Your connection is fully authenticated. Token references are synced locally.</p>
+
+                <button class="btn btn-lg w-100 shadow-sm border-0 py-3 text-white transition-all"
+                        style="background: #ef4444; border-radius: 10px; font-weight: 600; font-size: 0.95rem;"
+                        @onclick="AuthState.LogOut">
+                    Terminate Session
+                </button>
+            }
+            else
+            {
+                <div class="mb-4 text-secondary animate__animated animate__fadeIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-shield-lock mb-3" viewBox="0 0 16 16" style="color: #64748b;">
+                        <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM5 9a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V9z" />
+                    </svg>
+                    <div class="mt-2">
+                        <span class="badge px-3 py-2 bg-danger-subtle text-danger border border-danger-subtle rounded-pill font-weight-bold" style="font-size: 0.85rem;">Logged Out</span>
+                    </div>
+                </div>
+
+                <p class="text-muted small mb-4">Click the validation link below to establish a singleton active authorization pipeline.</p>
+
+                <button class="btn btn-lg w-100 shadow-sm border-0 py-3 text-white transition-all"
+                        style="background: #6366f1; border-radius: 10px; font-weight: 600; font-size: 0.95rem;"
+                        @onclick="AuthState.LogIn">
+                    Authorize Identity
+                </button>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    // Fixed: Using OnStateChange instead of OnChange
+    protected override void OnInitialized() => AuthState.OnStateChange += StateHasChanged;
+    public void Dispose() => AuthState.OnStateChange -= StateHasChanged;
+}

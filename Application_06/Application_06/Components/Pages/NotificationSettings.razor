@@ -1,0 +1,30 @@
+﻿@page "/notification-settings"
+@using Application_06.Services
+@inject NotificationConfig Config
+@rendermode InteractiveServer
+
+<div class="container mt-4" style="max-width: 550px;">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Notification Settings</h5>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label fw-bold">Default Number of Notifications:</label>
+                <input type="number" class="form-control" @bind="Config.DefaultNumberOfNotifications" min="1" max="5" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Notification Style Mode:</label>
+                <select class="form-select" @bind="Config.NotificationStyle">
+                    <option value="Compact">Compact</option>
+                    <option value="Detailed">Detailed</option>
+                </select>
+            </div>
+
+            <div class="alert alert-success py-2 m-0 text-center">
+                ✅ Settings directly saved to Singleton memory container.
+            </div>
+        </div>
+    </div>
+</div>

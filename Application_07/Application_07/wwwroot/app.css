@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Application 07: Verified Light & Dark Theme Properties
+   ========================================================================== */
+
+/* 1. Light Mode Variable States */
+body.light-theme {
+    --bg-color: #f5f4f9;
+    --card-bg: #ffffff !important;
+    --text-color: #120e24 !important;
+    --border-color: #e2def2 !important;
+}
+
+/* 2. Premium Deep Purple & Neon Pink Dark Mode States */
+body.dark-theme {
+    --bg-color: #120e24;
+    --card-bg: #1a153a !important;
+    --text-color: #ffffff !important;
+    --border-color: rgba(121, 40, 202, 0.4) !important;
+}
+
+/* 3. Global CSS Canvas Framework Mappings */
+body {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Force elements to drop standard bootstrap white backgrounds */
+.card,
+.p-5.mb-4.rounded-4,
+div[style*="background: linear-gradient"] {
+    background-color: var(--card-bg) !important;
+    background: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+/* Headings color mapping safety */
+h1, h5, .fw-bold {
+    color: var(--text-color) !important;
+}
+
+/* Sidebar Custom Background Layer Style */
+.sidebar,
+div[style*="background-color: #1a153a"] {
+    background: linear-gradient(180deg, #1a153a 0%, #0d0a1c 100%) !important;
+}
+/* ==========================================================================
+   Sidebar Text Visibility Fix (For Both Themes)
+   ========================================================================== */
+
+/* Left panel ke top brand title (System Panel) ka text hamesha white rahe */
+.navbar-brand,
+.navbar-brand *,
+.navbar-brand span {
+    color: #ffffff !important;
+}
+
+/* Sidebar ke andar mojud saare navigation links aur icons hamesha white rahein */
+.nav-scrollable .nav-link,
+.nav-scrollable .nav-link *,
+.nav-item a,
+.nav-item a span {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+    /* Jab mouse link par jaye to text thoda aur bright ho jaye */
+    .nav-scrollable .nav-link:hover,
+    .nav-scrollable .nav-link:hover * {
+        color: #ffffff !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+    }

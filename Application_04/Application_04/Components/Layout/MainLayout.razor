@@ -1,0 +1,29 @@
+﻿@inherits LayoutComponentBase
+
+<div class="container-fluid p-0 d-flex flex-column min-vh-100">
+
+    <header class="bg-dark text-white p-3 shadow-sm d-flex align-items-center">
+        <h3 class="m-0 fw-bold tracking-wider text-uppercase">
+            <i class="bi bi-speedometer2 me-2 text-primary"></i> Dashboard App
+        </h3>
+    </header>
+
+    <div class="row g-0 flex-grow-1">
+        <nav class="col-12 col-md-3 col-lg-2 bg-dark border-top border-secondary border-opacity-25 p-3">
+            <NavMenu />
+        </nav>
+
+        <main class="col-12 col-md-9 col-lg-10 bg-light p-4">
+            <div class="card shadow-sm border-0 rounded-4 p-4 bg-white">
+                @Body
+            </div>
+        </main>
+    </div>
+
+</div>
+
+<div id="blazor-error-ui" class="bg-warning text-dark p-2 text-center position-fixed bottom-0 start-0 w-100 fw-bold shadow" style="display:none; z-index: 1050;">
+    An unhandled error has occurred.
+    <a href="" class="reload text-decoration-underline text-dark ms-2">Reload</a>
+    <a class="dismiss text-dark ms-3 cursor-pointer">✕</a>
+</div>

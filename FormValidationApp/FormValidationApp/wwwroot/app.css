@@ -1,0 +1,117 @@
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    background: #f5f3ff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.form-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(109, 40, 217, 0.04);
+    max-width: 420px;
+    width: 100%;
+    border: 1px solid #ddd6fe;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+    .form-header h3 {
+        margin: 0 0 6px 0;
+        color: #1e1b4b;
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .form-header p {
+        margin: 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+.success-toast {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f0fdf4;
+    border-left: 4px solid #10b981;
+    color: #14532d;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+    .success-toast button {
+        background: none;
+        border: none;
+        color: #14532d;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+    .input-group label {
+        display: block;
+        font-weight: 600;
+        color: #312e81;
+        margin-bottom: 6px;
+        font-size: 13px;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid #c084fc;
+        border-radius: 8px;
+        font-size: 14px;
+        box-sizing: border-box;
+        outline: none;
+        background-color: #faf5ff;
+        color: #1e1b4b;
+        transition: all 0.2s ease;
+    }
+
+        .input-group input:focus {
+            background-color: #ffffff;
+            border-color: #a855f7;
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
+        }
+
+.error-msg {
+    color: #e11d48;
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 16px;
+    font-weight: 500;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 13px;
+    background-color: #7c3aed;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+    transition: all 0.2s ease;
+}
+
+    .submit-btn:hover {
+        background-color: #6d28d9;
+        box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+    }
